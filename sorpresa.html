@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10382e">
+    <title>Tu sorpresa</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="calendario.js" defer></script>
+    <script src="rompecabezas-dia-1.js" defer></script>
+    <script src="carrusel-dia-2.js" defer></script>
+    <script src="ilustraciones-mascotas.js" defer></script>
+    <script src="raspa-dia-3.js" defer></script>
+    <script src="coche-dia-4.js" defer></script>
+    <script src="formulario-dia-5.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell surprise-shell" data-pagina-sorpresa>
+      <article class="surprise-card">
+        <p class="eyebrow">Un detalle para ti</p>
+        <h1 id="titulo-sorpresa">Tu sorpresa</h1>
+        <p id="mensaje-sorpresa" class="intro">Cargando...</p>
+        <section id="rompecabezas-dia-1" class="puzzle-section" hidden>
+          <div id="tablero-rompecabezas" class="puzzle-board" role="group" aria-label="Rompecabezas de 3 por 3"></div>
+          <p id="estado-rompecabezas" class="puzzle-status" role="status" aria-live="polite"></p>
+          <button id="mezclar-rompecabezas" class="secondary-button" type="button">Mezclar de nuevo</button>
+          <details class="image-reference">
+            <summary>Ver imagen de referencia</summary>
+            <img src="imagenes/Dia_1.jpg" alt="Imagen completa que se forma al resolver el rompecabezas" loading="lazy" decoding="async">
+          </details>
+          <div id="frase-final-rompecabezas" class="final-message" hidden aria-live="polite">
+            <h2>Un mensaje para ti</h2>
+            <p>Día a día me enamora ver esa sonrisa tuya y, a pesar de que a veces me cueste recordarlo, muchas de las cosas las hago por ello. Te amo &lt;3 Piwi</p>
+          </div>
+        </section>
+        <section id="carrusel-dia-2" class="carousel-section" hidden aria-label="Recuerdos del día 2">
+          <div class="carousel-stage">
+            <div id="contenido-carrusel-dia-2" class="carousel-content">
+              <img id="foto-carrusel-dia-2" alt="" decoding="async" hidden>
+              <div id="mensaje-carrusel-dia-2" class="carousel-message" hidden>
+                <p id="texto-carrusel-dia-2"></p>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-navigation">
+            <button id="anterior-carrusel-dia-2" class="secondary-button" type="button">Anterior</button>
+            <p id="estado-carrusel-dia-2" class="carousel-status" role="status" aria-live="polite"></p>
+            <button id="siguiente-carrusel-dia-2" class="secondary-button" type="button">Siguiente</button>
+          </div>
+        </section>
+        <section id="raspa-dia-3" class="scratch-section" hidden aria-label="Juego para encontrar el token familiar">
+          <p class="scratch-instructions">Raspa las casillas hasta encontrar las dos imágenes del día 3.</p>
+          <div id="tablero-raspa-dia-3" class="scratch-board" role="group" aria-label="Nueve casillas para raspar"></div>
+          <p id="estado-raspa-dia-3" class="scratch-status" role="status" aria-live="polite">Encontradas: 0 de 2.</p>
+          <div id="resultado-raspa-dia-3" class="final-message scratch-result" hidden tabindex="-1" aria-live="polite">
+            <img src="imagenes/Dia3/Dia_3.jpg" alt="Token familiar con ilustraciones de un perro y gatos" loading="lazy" decoding="async">
+            <h2>Este token familiar te servirá para toda la vida</h2>
+          </div>
+        </section>
+        <section id="conduce-dia-4" class="drive-section" hidden aria-label="Minijuego del carrito">
+          <p class="drive-instructions">Conduce con los botones, acércate a las rocas y arbustos para encontrar imágenes.</p>
+          <div class="drive-layout">
+            <div id="mapa-dia-4" class="drive-map" role="img" aria-label="Mapa del minijuego"></div>
+            <div class="drive-panel">
+              <div class="drive-legend" aria-hidden="true">
+                <span>🪨 Roca</span>
+                <span>🌿 Arbusto</span>
+                <span>🚗 Tú</span>
+              </div>
+              <div id="controles-dia-4" class="drive-controls" role="group" aria-label="Controles para conducir">
+                <span></span>
+                <button class="secondary-button drive-control" type="button" data-move="up" aria-label="Mover hacia arriba">↑</button>
+                <span></span>
+                <button class="secondary-button drive-control" type="button" data-move="left" aria-label="Mover hacia la izquierda">←</button>
+                <span class="drive-control-center" aria-hidden="true">✦</span>
+                <button class="secondary-button drive-control" type="button" data-move="right" aria-label="Mover hacia la derecha">→</button>
+                <span></span>
+                <button class="secondary-button drive-control" type="button" data-move="down" aria-label="Mover hacia abajo">↓</button>
+                <span></span>
+              </div>
+              <p id="estado-dia-4" class="drive-status" role="status" aria-live="polite" tabindex="-1">Fotos familiares encontradas: 0 de 4.</p>
+            </div>
+          </div>
+          <dialog id="encuentro-dia-4" class="drive-dialog" aria-labelledby="titulo-encuentro-dia-4">
+            <p class="eyebrow">¡Una sorpresa en el camino!</p>
+            <h2 id="titulo-encuentro-dia-4">Una imagen encontrada</h2>
+            <img id="imagen-encuentro-dia-4" alt="">
+            <p id="mensaje-encuentro-dia-4"></p>
+            <button id="continuar-dia-4" class="secondary-button" type="button">Continuar conduciendo</button>
+          </dialog>
+          <dialog id="final-dia-4" class="drive-dialog" aria-labelledby="mensaje-final-dia-4">
+            <p class="eyebrow">Fin del recorrido</p>
+            <h2 id="mensaje-final-dia-4">La familia ya se ha encontrado..... esperemos</h2>
+            <button id="cerrar-final-dia-4" class="secondary-button" type="button">Cerrar</button>
+          </dialog>
+        </section>
+        <section id="formulario-dia-5" class="questionnaire-section" hidden aria-label="Preguntas del día 5">
+          <form id="respuestas-dia-5" class="questionnaire-form">
+            <div class="questionnaire-field">
+              <label for="respuesta-mundo">¿Qué es lo que más te gustaría hacer en el mundo?</label>
+              <textarea id="respuesta-mundo" name="respuesta-mundo" rows="2" required></textarea>
+            </div>
+            <div class="questionnaire-field">
+              <label for="respuesta-proximo-ano">¿Qué esperas de nosotros para el próximo año?</label>
+              <textarea id="respuesta-proximo-ano" name="respuesta-proximo-ano" rows="2" required></textarea>
+            </div>
+            <div class="questionnaire-field">
+              <label for="respuesta-perrito">¿Quieres tener otro perrito?</label>
+              <textarea id="respuesta-perrito" name="respuesta-perrito" rows="2" required></textarea>
+            </div>
+            <div class="questionnaire-field">
+              <label for="respuesta-gatos">¿De cuántos gatos estamos hablando para adoptar?</label>
+              <textarea id="respuesta-gatos" name="respuesta-gatos" rows="2" required></textarea>
+            </div>
+            <div class="questionnaire-field">
+              <label for="respuesta-mudanza">¿Te gustaría mudarte?</label>
+              <textarea id="respuesta-mudanza" name="respuesta-mudanza" rows="2" required></textarea>
+            </div>
+            <div class="questionnaire-field">
+              <label for="respuesta-carro">¿Qué carro de los que vimos prefieres?</label>
+              <textarea id="respuesta-carro" name="respuesta-carro" rows="2" required></textarea>
+            </div>
+            <div class="questionnaire-field">
+              <label for="respuesta-baltos">¿De cuántos baltos hablamos?</label>
+              <textarea id="respuesta-baltos" name="respuesta-baltos" rows="2" required></textarea>
+            </div>
+            <p class="questionnaire-note">Estas respuestas servirán para un futuro no muy lejano, así que responde en base a lo que realmente quieras.</p>
+            <div class="questionnaire-field">
+              <label for="comentario-dia-5">¿Qué más te gustaría que sepa?</label>
+              <textarea id="comentario-dia-5" name="comentario-dia-5" rows="3" placeholder="Puedes dejarlo en blanco si no tienes nada más que agregar."></textarea>
+            </div>
+            <p class="questionnaire-status" id="estado-dia-5" role="status" aria-live="polite">Completa las siete respuestas para preparar el mensaje.</p>
+            <button class="secondary-button whatsapp-button" id="enviar-whatsapp-dia-5" type="submit" hidden>Preparar respuestas en WhatsApp</button>
+            <p class="questionnaire-footnote">WhatsApp se abrirá con el mensaje listo; solo tendrás que tocar Enviar.</p>
+          </form>
+        </section>
+        <a class="back-link" href="index.html">Volver al calendario</a>
+      </article>
+    </main>
+  </body>
+</html>

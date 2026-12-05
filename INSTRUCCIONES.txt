@@ -1,0 +1,98 @@
+COMO INICIAR Y CERRAR LA PAGINA WEB
+
+Para compartir la pagina por Internet se necesitan dos procesos activos:
+1. El servidor de la pagina.
+2. El tunel LocalTunnel.
+
+INICIAR
+
+1. Abre esta carpeta en Visual Studio Code:
+   C:\Users\marze\Desktop\CALENDARIO_PILAR
+
+2. Abre una terminal en VS Code (Terminal > New Terminal) y ejecuta:
+   node server.js
+
+   Deja esta terminal abierta. La pagina local estara en:
+   http://127.0.0.1:5500
+
+3. Abre una segunda terminal y ejecuta:
+   npx --yes localtunnel --port 5500 --subdomain calendariopilar
+
+4. Copia la direccion https que aparezca, por ejemplo:
+   your url is: https://calendariopilar.loca.lt
+
+   Esa es la direccion que puedes abrir en tu celular y compartir.
+   Usa siempre el subdominio calendariopilar para intentar conservar la misma
+   direccion. LocalTunnel solo lo ofrece mientras la sesion esta activa y si
+   el subdominio sigue disponible.
+
+CERRAR
+
+1. En la terminal de LocalTunnel, pulsa Ctrl+C.
+2. En la terminal del servidor, pulsa Ctrl+C.
+3. Ahora puedes cerrar las terminales o Visual Studio Code.
+
+VOLVER A ABRIR
+
+Repite los pasos de INICIAR. Inicia primero node server.js y despues
+LocalTunnel en la segunda terminal. Usa la nueva direccion https que aparezca.
+
+IMPORTANTE
+
+- No uses http://127.0.0.1:5500 en el celular: esa direccion solo funciona
+  en la computadora que ejecuta el servidor.
+- La direccion de LocalTunnel es temporal. La pagina solo estara disponible
+  mientras ambas terminales sigan ejecutandose.
+- Si calendariopilar.loca.lt no esta disponible, LocalTunnel puede indicar que
+  el subdominio ya esta ocupado; en ese caso elige otro nombre.
+- Cualquier persona que tenga la direccion temporal podra ver la pagina.
+- Si cambias rutas o archivos permitidos en server.js, reinicia node server.js
+  con Ctrl+C y vuelve a ejecutar node server.js para que cargue los cambios.
+
+CALENDARIO DE ADVIENTO
+
+- La portada tiene 24 puertas. En diciembre, cada dia se habilita el numero
+  correspondiente y quedan disponibles tambien los dias anteriores.
+- Las puertas futuras estan desactivadas. La pagina de cada sorpresa tambien
+  comprueba la fecha antes de mostrar el contenido.
+- Las puertas abiertas llevan a sorpresa.html con el numero del dia en la URL.
+- Para personalizar cada sorpresa, edita calendario.js o dime que contenido
+  quieres mostrar para cada dia.
+
+ROMPECABEZAS DEL DIA 1
+
+- El dia 1 usa la imagen optimizada imagenes\Dia_1.jpg en un rompecabezas deslizante 3x3.
+- Se mueve una pieza tocandola cuando esta junto al espacio vacio.
+- La frase final aparece al completar la imagen. Puedes cambiarla en sorpresa.html.
+
+FOTOS DEL DIA 2
+
+- Usa las versiones .jpg de imagenes\Dia2 para las paginas web; son mas ligeras.
+- Los PNG originales se eliminaron; usa las versiones JPG optimizadas.
+- Las 13 versiones JPG ya estan permitidas en server.js para poder servirlas.
+- La sorpresa del dia 2 muestra las 13 fotos en un carrusel deslizante con mensajes entre ellas.
+- El orden de fotos y mensajes se puede editar en carrusel-dia-2.js.
+
+FOTO DEL DIA 3
+
+- Usa imagenes\Dia3\Dia_3.jpg para las paginas web; es la version optimizada.
+- El PNG original se conserva como respaldo.
+- La version JPG ya esta permitida en server.js para poder servirla.
+- La sorpresa del dia 3 es un juego de raspar 9 casillas y encontrar 2 imagenes iguales.
+- Las otras siete casillas muestran ilustraciones aleatorias locales de perros y gatos.
+- Al encontrarlas, aparece la imagen con el mensaje del token familiar.
+
+MINIJUEGO DEL DIA 4
+
+- Conduce con las flechas y acércate a las rocas o arbustos para descubrir imágenes.
+- Hay cuatro encuentros señuelo con ilustraciones locales de perros o gatos.
+- Los encuentros se cierran con "Continuar conduciendo"; las cuatro imágenes familiares terminan el juego.
+- Las imágenes y mensajes familiares se configuran en coche-dia-4.js.
+- El juego usa los archivos *_optimizada.jpg; conserva los JPG originales como respaldo.
+
+FORMULARIO DEL DIA 5
+
+- Responde las siete preguntas y, si quieres, agrega un comentario.
+- Al completar las respuestas obligatorias aparece el botón para preparar el mensaje de WhatsApp.
+- WhatsApp abre el mensaje listo para enviar al número configurado en formulario-dia-5.js; hay que confirmar el envío dentro de WhatsApp.
+- El número de destino queda visible en el código de la página.
